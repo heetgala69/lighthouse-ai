@@ -41,7 +41,7 @@ Open `lighthouse-ai.html` directly in your browser.
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/lighthouse-ai.git
+git clone https://github.com/heetgala69/lighthouse-ai
 cd lighthouse-ai
 
 # That's it. Open the file:
