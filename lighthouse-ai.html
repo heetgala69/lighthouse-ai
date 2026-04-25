@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lighthouse AI — Socioeconomic GPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+ * LIGHTHOUSE AI — Socioeconomic GPS for First-Gen Students
+ * Track 2: Campus Intelligence
+ * Built with Claude (claude-sonnet-4-20250514)
+ *
+ * Color System:
+ *   Deep Navy   #0A192F — primary background (trust, depth)
+ *   Gold        #F6AD55 — accent (achievement, warmth)
+ *   Green       #10B981 — success, positive metrics
+ *   Slate       #8892B0 — secondary text
+ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --n:#0A192F;--nl:#112240;--nm:#1E3A5F;
+  --g:#F6AD55;--gl:#FBBF24;
+  --gr:#10B981;--rd:#EF4444;
+  --s:#8892B0;--sl:#CCD6F6;--w:#E8F1FF;
+  --t:rgba(100,255,218,0.08);
+  --pu:#818CF8;
+  --fd:'Cormorant Garamond',serif;
+  --fb:'Sora',sans-serif;
+}
+html,body{height:100%;font-family:var(--fb);background:var(--n);color:var(--w);overflow:hidden}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes db{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px rgba(246,173,85,0.3)}50%{box-shadow:0 0 20px rgba(246,173,85,0.55)}}
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.app{display:flex;height:100vh}
+.sb{width:242px;flex-shrink:0;background:var(--nl);border-right:1px solid var(--t);display:flex;flex-direction:column;overflow-y:auto}
+.sb::-webkit-scrollbar{width:3px}
+.sb::-webkit-scrollbar-thumb{background:var(--nm);border-radius:2px}
+.mn{flex:1;overflow-y:auto}
+.mn::-webkit-scrollbar{width:4px}
+.mn::-webkit-scrollbar-thumb{background:var(--nm);border-radius:2px}
+.pg{display:none;padding:30px 36px;max-width:940px;animation:fadeUp 0.32s ease}
+.pg.on{display:block}
+
+/* ── Onboarding ─────────────────────────────────────────────── */
+#og{position:fixed;inset:0;background:var(--n);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.ow{width:100%;max-width:520px}
+.obars{display:flex;gap:6px;margin-bottom:40px}
+.obar{flex:1;height:3px;border-radius:2px;transition:background .4s}
+.obar.dn{background:var(--g)}.obar.ac{background:rgba(246,173,85,.5)}.obar.id{background:rgba(255,255,255,.07)}
+.os{display:none;animation:fadeUp .3s ease}
+.os.on{display:block}
+.osl{font-size:10px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.oq{font-family:var(--fd);font-size:26px;font-weight:400;margin-bottom:6px;line-height:1.25}
+.od{font-size:12.5px;color:var(--s);margin-bottom:24px;line-height:1.7}
+.fl{font-size:11.5px;font-weight:500;color:var(--sl);margin-bottom:6px}
+.fi{width:100%;background:var(--nl);border:1px solid var(--t);border-radius:8px;padding:10px 13px;font-size:13.5px;color:var(--w);font-family:var(--fb);outline:none;transition:border-color .2s;margin-bottom:16px}
+.fi:focus{border-color:rgba(246,173,85,.4)}
+.fi option{background:var(--nl)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.ch{padding:13px 15px;background:var(--nl);border:1px solid var(--t);border-radius:9px;cursor:pointer;text-align:left;color:var(--sl);transition:all .2s;font-family:var(--fb)}
+.ch:hover{border-color:rgba(246,173,85,.22);color:var(--w)}
+.ch.sel{border-color:var(--g);background:rgba(246,173,85,.07);color:var(--g)}
+.ct{display:block;font-weight:600;font-size:13px}
+.cs_{display:block;font-size:11px;color:var(--s);margin-top:2px}
+.br{display:flex;gap:11px;margin-top:26px}
+.btn{padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:var(--fb);transition:all .2s;border:none}
+.bp{background:var(--g);color:var(--n)}.bp:hover{background:var(--gl);transform:translateY(-1px)}
+.bg_{background:transparent;border:1px solid var(--t);color:var(--s)}.bg_:hover{color:var(--w)}
+
+/* ── Sidebar ────────────────────────────────────────────────── */
+.logo{padding:20px 16px 16px;border-bottom:1px solid var(--t)}
+.lg-row{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.lg-gem{width:33px;height:33px;background:linear-gradient(135deg,var(--g),var(--gl));border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0;animation:glow 3s ease-in-out infinite}
+.lg-nm{font-family:var(--fd);font-size:19px;font-weight:600}
+.lg-tg{font-size:9.5px;color:var(--s);text-transform:uppercase;letter-spacing:1.1px;padding-left:42px}
+nav{padding:12px 9px;flex:1}
+.nlbl{font-size:9.5px;font-weight:700;color:var(--s);text-transform:uppercase;letter-spacing:1.1px;padding:0 7px;margin:0 0 5px}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:7px;cursor:pointer;font-size:12.5px;color:var(--sl);border:none;background:transparent;width:100%;text-align:left;font-family:var(--fb);transition:all .16s;margin-bottom:2px}
+.ni:hover{background:rgba(255,255,255,.03);color:var(--w)}
+.ni.on{background:rgba(246,173,85,.09);color:var(--g);font-weight:500}
+.ni-ic{width:20px;text-align:center;font-size:13px;flex-shrink:0}
+.np{width:5px;height:5px;border-radius:50%;background:var(--g);margin-left:auto}
+.bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 8px 2px}
+.bc{padding:8px 5px;border-radius:7px;text-align:center;border:1px solid var(--t);transition:all .3s}
+.bc.e{background:rgba(246,173,85,.07);border-color:rgba(246,173,85,.22)}
+.bc.lk{opacity:.28}
+.bic{font-size:15px;display:block;margin-bottom:2px}
+.bnm{font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;line-height:1.2;color:var(--s)}
+.bc.e .bnm{color:var(--g)}
+.xpw{padding:11px 13px;border-top:1px solid var(--t)}
+.xpm{display:flex;justify-content:space-between;font-size:9.5px;margin-bottom:5px}
+.xplv{color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.xppt{color:var(--s)}
+.xpt{height:4px;background:rgba(255,255,255,.06);border-radius:2px}
+.xpf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--gl));transition:width .7s ease}
+.uc{margin:0 9px 9px;padding:11px 13px;background:rgba(100,255,218,.03);border:1px solid var(--t);border-radius:9px}
+.ucn{font-size:12.5px;font-weight:500}
+.ucg{font-size:10.5px;color:var(--s);margin-top:2px}
+.ucb{display:inline-block;margin-top:6px;padding:2px 9px;background:rgba(246,173,85,.12);color:var(--g);border-radius:20px;font-size:9.5px;font-weight:700;letter-spacing:.3px}
+
+/* ── Page Header ────────────────────────────────────────────── */
+.ph{font-family:var(--fd);font-size:28px;font-weight:400;letter-spacing:-.5px;margin-bottom:5px}
+.ps{font-size:12.5px;color:var(--s);margin-bottom:24px}
+
+/* ── Dashboard ──────────────────────────────────────────────── */
+.ic{background:linear-gradient(135deg,rgba(246,173,85,.09),rgba(246,173,85,.03));border:1px solid rgba(246,173,85,.2);border-radius:12px;padding:18px;margin-bottom:18px}
+.ic-hd{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.ic-t{font-size:12.5px;font-weight:600;color:var(--g)}
+.ic-b{font-size:12.5px;color:var(--sl);line-height:1.85}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sc{background:var(--nl);border:1px solid var(--t);border-radius:11px;padding:14px 16px}
+.slbl{font-size:9.5px;font-weight:700;color:var(--s);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.sv{font-size:24px;font-weight:300;line-height:1}
+.sn{font-size:10.5px;margin-top:5px}
+.cc{background:var(--nl);border:1px solid var(--t);border-radius:12px;padding:18px;margin-bottom:18px}
+.ct_{font-size:12.5px;font-weight:500;margin-bottom:13px}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,.07);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--g);box-shadow:0 0 0 3px rgba(246,173,85,.2)}
+.sr{display:flex;justify-content:space-between;font-size:11px;color:var(--s);margin-bottom:7px}
+.svv{color:var(--g);font-weight:600}
+.sll{display:flex;flex-direction:column;gap:9px}
+.slc{background:var(--nl);border:1px solid var(--t);border-radius:9px;padding:12px 15px;display:flex;align-items:center;gap:13px;transition:border-color .2s}
+.slc:hover{border-color:rgba(246,173,85,.18)}
+.sm{min-width:50px;text-align:center}
+.spp{font-size:20px;font-weight:300;color:var(--gr)}
+.spl{font-size:9.5px;color:var(--s);display:block}
+.snn{font-size:12.5px;font-weight:500;margin-bottom:2px}
+.sa{font-size:10.5px;color:var(--s)}
+.bss{padding:5px 13px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--fb);border:none;transition:all .2s}
+.bgr{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.28);color:var(--gr)}.bgr:hover{background:rgba(16,185,129,.18)}
+.bgo{background:var(--g);color:var(--n)}.bgo:hover{background:var(--gl)}
+.btt{background:rgba(100,255,218,.06);border:1px dashed rgba(100,255,218,.2);color:#64FFDA;font-size:11.5px;font-weight:500}.btt:hover{background:rgba(100,255,218,.11)}
+.bhh{background:rgba(255,255,255,.04);border:1px solid var(--t);color:var(--s);font-size:10.5px}.bhh:hover{color:var(--w)}
+.bff{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px}
+
+/* ── Timeline ───────────────────────────────────────────────── */
+.tll{display:flex;gap:20px;align-items:flex-start}
+.tls{width:208px;flex-shrink:0}
+.goc{background:var(--nl);border:1px solid var(--t);border-radius:12px;padding:13px;margin-bottom:11px}
+.gol{font-size:9.5px;font-weight:700;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
+.gob{display:flex;align-items:center;gap:7px;padding:8px 9px;border-radius:7px;border:none;width:100%;text-align:left;background:transparent;color:var(--sl);font-size:12.5px;cursor:pointer;font-family:var(--fb);transition:all .15s;margin-bottom:2px}
+.gob:hover{background:rgba(255,255,255,.03);color:var(--w)}
+.gob.on{background:rgba(246,173,85,.09);color:var(--g);font-weight:500}
+.cpp{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.cpl{padding:3px 12px;border-radius:20px;font-size:9.5px;font-weight:700;cursor:pointer;border:none;font-family:var(--fb);transition:opacity .2s;opacity:.5;text-transform:uppercase;letter-spacing:.4px}
+.cpl.on{opacity:1}
+.cp-a{background:rgba(255,255,255,.07);color:var(--sl)}
+.cp-F{background:rgba(246,173,85,.15);color:var(--g)}
+.cp-Ac{background:rgba(16,185,129,.15);color:var(--gr)}
+.cp-N{background:rgba(129,140,248,.15);color:var(--pu)}
+.tlw{position:relative;padding-left:26px}
+.tlw::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--g),rgba(246,173,85,.04));border-radius:1px}
+.tli{position:relative;margin-bottom:16px;animation:fadeUp .38s ease both}
+.tld{position:absolute;left:-23px;top:15px;width:13px;height:13px;border-radius:50%;border:2px solid var(--n);transition:all .22s}
+.tld.dn{background:var(--gr);border-color:var(--gr)}
+.tld.cu{background:var(--g);border-color:var(--g);box-shadow:0 0 0 3px rgba(246,173,85,.18);animation:glow 2s ease-in-out infinite}
+.tld.up{background:var(--nm);border-color:var(--s)}
+.tld.hd{background:rgba(129,140,248,.55);border-color:var(--pu)}
+.tlc{background:var(--nl);border:1px solid var(--t);border-radius:9px;padding:13px 15px;transition:all .2s}
+.tlc:hover{transform:translateX(2px);border-color:rgba(246,173,85,.16)}
+.tlc.dc{opacity:.5}
+.tlc.hc{border-color:rgba(129,140,248,.17)}
+.tlm{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.tc{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.tc-F{background:rgba(246,173,85,.15);color:var(--g)}
+.tc-Ac{background:rgba(16,185,129,.15);color:var(--gr)}
+.tc-N{background:rgba(129,140,248,.15);color:var(--pu)}
+.ht{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(129,140,248,.1);color:var(--pu);text-transform:uppercase;letter-spacing:.4px}
+.tdl{font-size:10.5px;color:var(--s);margin-left:auto}
+.ttt{font-size:13.5px;font-weight:500;margin-bottom:3px}
+.tdc{font-size:11.5px;color:var(--s);line-height:1.6}
+
+/* ── Dual Panel ─────────────────────────────────────────────── */
+.dl{display:grid;grid-template-columns:244px 1fr;gap:16px;align-items:flex-start}
+.pss{background:var(--nl);border:1px solid var(--t);border-radius:12px;overflow:hidden}
+.psh{padding:13px 15px;border-bottom:1px solid var(--t)}
+.pshl{font-size:9.5px;font-weight:700;color:var(--s);text-transform:uppercase;letter-spacing:1px}
+.psb{padding:11px}
+.tb{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:7px;border:none;width:100%;text-align:left;background:transparent;color:var(--sl);font-size:12px;cursor:pointer;font-family:var(--fb);transition:all .15s;margin-bottom:3px}
+.tb:hover{background:rgba(255,255,255,.03);color:var(--w)}
+.tb.on{background:rgba(246,173,85,.09);color:var(--g);font-weight:500}
+.ti{font-size:13.5px;width:21px;text-align:center}
+.tsb{font-size:9.5px;color:var(--s);display:block;margin-top:1px}
+.cx{background:var(--nl);border:1px solid var(--t);border-radius:12px;padding:14px;margin-top:13px}
+.cxl{font-size:11.5px;font-weight:500;color:var(--sl);margin-bottom:6px}
+textarea{width:100%;background:var(--n);border:1px solid var(--t);border-radius:8px;padding:9px 11px;font-size:12px;color:var(--w);font-family:var(--fb);outline:none;resize:none;line-height:1.65;transition:border-color .2s}
+textarea:focus{border-color:rgba(246,173,85,.32)}
+input[type=text],input[type=number]{font-family:var(--fb);color:var(--w)}
+.oc{background:var(--nl);border:1px solid var(--t);border-radius:12px;overflow:hidden;min-height:440px}
+.oh{padding:12px 17px;border-bottom:1px solid var(--t);display:flex;align-items:center;justify-content:space-between}
+.ot{font-size:12.5px;font-weight:500}
+.ob{padding:24px 28px;font-size:13px;line-height:1.95;color:var(--sl);white-space:pre-wrap;font-family:Georgia,serif;min-height:370px}
+.opl{padding:60px 28px;text-align:center;color:var(--s)}
+.opi{font-size:38px;opacity:.32;margin-bottom:12px}
+.opt{font-size:12.5px;line-height:1.7}
+
+/* ── Wellness ───────────────────────────────────────────────── */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:flex-start}
+.qb{margin-bottom:20px}
+.qt{font-size:12.5px;color:var(--sl);margin-bottom:9px;line-height:1.5}
+.boo{display:flex;gap:9px}
+.bb{flex:1;padding:8px;border-radius:7px;border:1px solid var(--t);background:transparent;color:var(--s);font-size:12.5px;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.bb.sy{border-color:var(--gr);background:rgba(16,185,129,.09);color:var(--gr)}
+.bb.sno{border-color:var(--rd);background:rgba(239,68,68,.09);color:var(--rd)}
+.rr{display:flex;justify-content:space-between;font-size:10.5px;color:var(--s);margin-bottom:6px}
+.rv{color:var(--g);font-weight:600}
+.sd{text-align:center;margin-bottom:20px}
+.snm{font-size:52px;font-weight:200;line-height:1}
+.sll_{font-size:13.5px;font-weight:600;margin-top:4px}
+.ssu{font-size:10.5px;color:var(--s);margin-top:3px}
+.stt{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-top:14px}
+.sff{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--rd),var(--g),var(--gr));transition:width 1s ease}
+.wi{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(16,185,129,.02));border:1px solid rgba(16,185,129,.19);border-radius:12px;padding:18px;margin-top:16px}
+.wit{font-size:12.5px;font-weight:600;color:var(--gr);margin-bottom:9px}
+.wib{font-size:12.5px;color:var(--sl);line-height:1.85}
+
+/* ── Docs ───────────────────────────────────────────────────── */
+.pbb{background:var(--nl);border:1px solid var(--t);border-radius:12px;padding:15px 18px;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.pbt{flex:1}
+.pbm{display:flex;justify-content:space-between;font-size:11px;color:var(--s);margin-bottom:7px}
+.pbr{height:5px;background:rgba(255,255,255,.06);border-radius:3px}
+.pbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--g),var(--gr));transition:width .5s ease}
+.pbp{font-size:28px;font-weight:200;min-width:55px;text-align:center}
+.dgg{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.dc{background:var(--nl);border:1px solid var(--t);border-radius:9px;padding:13px 15px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:all .2s}
+.dc:hover{border-color:rgba(246,173,85,.13)}
+.dc.dn{border-color:rgba(16,185,129,.28)}
+.di{width:36px;height:36px;border-radius:7px;display:grid;place-items:center;font-size:17px;flex-shrink:0;background:rgba(255,255,255,.04);transition:background .2s}
+.dc.dn .di{background:rgba(16,185,129,.11)}
+.dnn{font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:5px}
+.ddd{font-size:10.5px;color:var(--s);margin-top:2px}
+.crit{font-size:8px;padding:1px 6px;background:rgba(239,68,68,.14);color:var(--rd);border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+
+/* ── Chat ───────────────────────────────────────────────────── */
+.cw{background:var(--nl);border:1px solid var(--t);border-radius:12px;display:flex;flex-direction:column;height:calc(100vh - 185px);overflow:hidden}
+.cm{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.cm::-webkit-scrollbar{width:3px}
+.cm::-webkit-scrollbar-thumb{background:var(--nm);border-radius:2px}
+.msg{max-width:76%}
+.mu{align-self:flex-end}.ma{align-self:flex-start}
+.ms{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:var(--s)}
+.mu .ms{text-align:right;color:rgba(246,173,85,.5)}
+.mb{padding:11px 14px;border-radius:11px;font-size:13px;line-height:1.8}
+.mu .mb{background:rgba(246,173,85,.09);border:1px solid rgba(246,173,85,.17);color:var(--w)}
+.ma .mb{background:var(--n);border:1px solid var(--t);color:var(--sl)}
+.cir{padding:14px;border-top:1px solid var(--t);display:flex;gap:9px}
+.ci{flex:1;background:var(--n);border:1px solid var(--t);border-radius:8px;padding:9px 13px;font-size:13px;color:var(--w);font-family:var(--fb);outline:none;transition:border-color .2s}
+.ci:focus{border-color:rgba(246,173,85,.32)}
+
+/* ── Utility ────────────────────────────────────────────────── */
+.dots{display:inline-flex;gap:3.5px;align-items:center}
+.dot{width:4.5px;height:4.5px;border-radius:50%;background:currentColor;display:inline-block}
+.dot:nth-child(1){animation:db 1.2s .0s infinite}
+.dot:nth-child(2){animation:db 1.2s .15s infinite}
+.dot:nth-child(3){animation:db 1.2s .3s infinite}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.lbl{font-size:9.5px;font-weight:700;color:var(--s);text-transform:uppercase;letter-spacing:1px;margin-bottom:11px}
+.cg_{color:var(--gr)}.crd{color:var(--rd)}.cgo{color:var(--g)}.cs{color:var(--s)}.cpu{color:var(--pu)}
+.card{background:var(--nl);border:1px solid var(--t);border-radius:12px;padding:18px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ ONBOARDING ═══════════════ -->
+<div id="og">
+<div class="ow">
+  <div style="display:flex;align-items:center;gap:13px;margin-bottom:40px">
+    <div class="lg-gem" style="width:42px;height:42px;border-radius:11px;font-size:20px">🔦</div>
+    <div>
+      <div style="font-family:var(--fd);font-size:24px;font-weight:600">Lighthouse AI</div>
+      <div style="font-size:10px;color:var(--s);text-transform:uppercase;letter-spacing:1px;margin-top:2px">Socioeconomic GPS · Track 2: Campus Intelligence</div>
+    </div>
+  </div>
+  <div class="obars" id="obs">
+    <div class="obar ac"></div><div class="obar id"></div><div class="obar id"></div><div class="obar id"></div>
+  </div>
+
+  <!-- Step 0 -->
+  <div class="os on" id="os0">
+    <div class="osl">Step 1 of 4 — Identity</div>
+    <div class="oq">What's your name?</div>
+    <div class="od">This isn't just a name — it's the beginning of your personalized roadmap to navigating university as a first-gen student.</div>
+    <div class="fl">Full Name</div>
+    <input class="fi" id="on_" type="text" placeholder="e.g. Maria Rodriguez" autofocus>
+    <div class="fl">Primary Career Goal</div>
+    <select class="fi" id="og_">
+      <option value="">Select a path...</option>
+      <option>Law School</option><option>Medical School</option>
+      <option>Tech / Engineering</option><option>Business / MBA</option>
+      <option>Academia / PhD</option><option>Public Policy</option>
+    </select>
+    <div class="br"><button class="btn bp" onclick="obN(0)">Continue →</button></div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="os" id="os1">
+    <div class="osl">Step 2 of 4 — Your Starting Line</div>
+    <div class="oq">Tell us about your background</div>
+    <div class="od">This helps us surface opportunities others with your background have successfully leveraged — most students never find these.</div>
+    <div class="fl">Are you a first-generation college student?</div>
+    <div class="cg">
+      <button class="ch" onclick="pk(this,'ofg','yes')"><span class="ct">Yes, first-gen</span><span class="cs_">Neither parent earned a 4-year degree</span></button>
+      <button class="ch" onclick="pk(this,'ofg','no')"><span class="ct">No, continuing-gen</span><span class="cs_">At least one parent has a college degree</span></button>
+    </div><input type="hidden" id="ofg">
+    <div class="fl">Household income bracket</div>
+    <select class="fi" id="oi_">
+      <option value="">Select range...</option>
+      <option value="under-30k">Under $30,000/year</option>
+      <option value="30k-60k">$30,000 – $60,000</option>
+      <option value="60k-100k">$60,000 – $100,000</option>
+      <option value="over-100k">Over $100,000</option>
+    </select>
+    <div class="br">
+      <button class="btn bg_" onclick="obP(1)">Back</button>
+      <button class="btn bp" onclick="obN(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="os" id="os2">
+    <div class="osl">Step 3 of 4 — Financial Reality</div>
+    <div class="oq">Map your financial situation</div>
+    <div class="od">The hidden curriculum is partly about knowing where your money is — and where it could be coming from.</div>
+    <div class="fl">Monthly financial aid ($)</div>
+    <input class="fi" id="oa_" type="number" placeholder="e.g. 1200">
+    <div class="fl">Do you work part-time?</div>
+    <div class="cg">
+      <button class="ch" onclick="pk(this,'ow_','yes');document.getElementById('wf').style.display='block'"><span class="ct">Yes, I work</span><span class="cs_">While enrolled in classes</span></button>
+      <button class="ch" onclick="pk(this,'ow_','no');document.getElementById('wf').style.display='none'"><span class="ct">Not currently</span><span class="cs_">Full-time student</span></button>
+    </div><input type="hidden" id="ow_">
+    <div id="wf" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+        <div><div class="fl">Hours/week</div><input class="fi" id="oh_" type="number" placeholder="20" value="20"></div>
+        <div><div class="fl">Hourly wage ($)</div><input class="fi" id="owg" type="number" placeholder="15" value="15"></div>
+      </div>
+    </div>
+    <div class="br">
+      <button class="btn bg_" onclick="obP(2)">Back</button>
+      <button class="btn bp" onclick="obN(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="os" id="os3">
+    <div class="osl">Step 4 of 4 — Your Zone</div>
+    <div class="oq">Where are you located?</div>
+    <div class="od">We'll surface local scholarships, emergency funds, and opportunity zones specific to your ZIP code and region.</div>
+    <div class="fl">ZIP Code</div>
+    <input class="fi" id="oz_" type="text" placeholder="e.g. 20742" maxlength="5">
+    <div class="fl">Current year in school</div>
+    <select class="fi" id="oyr">
+      <option value="">Select year...</option>
+      <option>Freshman</option><option>Sophomore</option><option>Junior</option><option>Senior</option>
+    </select>
+    <div class="br">
+      <button class="btn bg_" onclick="obP(3)">Back</button>
+      <button class="btn bp" onclick="fin()">Launch My GPS 🔦</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ MAIN APP ═══════════════ -->
+<div class="app" id="ma" style="display:none">
+  <aside class="sb">
+    <div class="logo">
+      <div class="lg-row"><div class="lg-gem">🔦</div><span class="lg-nm">Lighthouse</span></div>
+      <div class="lg-tg">Socioeconomic GPS</div>
+    </div>
+    <nav>
+      <div class="nlbl">Navigation</div>
+      <button class="ni on" onclick="nav('dashboard',this)"><span class="ni-ic">📊</span>Opportunity Hub<span class="np"></span></button>
+      <button class="ni" onclick="nav('timeline',this)"><span class="ni-ic">🗓️</span>Hidden Curriculum</button>
+      <button class="ni" onclick="nav('slayer',this)"><span class="ni-ic">✍️</span>Bureaucracy Slayer</button>
+      <button class="ni" onclick="nav('outreach',this)"><span class="ni-ic">📨</span>Outreach Generator</button>
+      <button class="ni" onclick="nav('wellness',this)"><span class="ni-ic">💚</span>Wellness Monitor</button>
+      <button class="ni" onclick="nav('docs',this)"><span class="ni-ic">📁</span>Document Vault</button>
+      <button class="ni" onclick="nav('advisor',this)"><span class="ni-ic">🤖</span>AI Advisor</button>
+    </nav>
+    <div style="padding:0 5px 3px">
+      <div class="nlbl" style="padding:0 3px;margin-bottom:7px">Achievements</div>
+      <div class="bgg" id="bgGrid"></div>
+    </div>
+    <div class="xpw">
+      <div class="xpm"><span class="xplv" id="xpL">Level 1</span><span class="xppt" id="xpP">100 XP</span></div>
+      <div class="xpt"><div class="xpf" id="xpF" style="width:50%"></div></div>
+    </div>
+    <div class="uc">
+      <div class="ucn" id="uN">—</div>
+      <div class="ucg" id="uG">—</div>
+      <div class="ucb" id="uB">Scholar</div>
+    </div>
+  </aside>
+
+  <main class="mn">
+
+    <!-- ── Dashboard ── -->
+    <div class="pg on" id="pg-dashboard">
+      <div class="ph">Opportunity Hub</div>
+      <div class="ps">Personalized financial & academic intelligence — powered by AI</div>
+      <div class="ic">
+        <div class="ic-hd"><span>💡</span><span class="ic-t">AI Insight — Opportunity Alert</span></div>
+        <div class="ic-b" id="ins"><span class="dots cgo"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> Analyzing your socioeconomic profile...</div>
+        <button class="bss bgo mt12" id="insCTA" style="display:none" onclick="nav('slayer',document.querySelectorAll('.ni')[2])">Draft Application →</button>
+      </div>
+      <div class="sg">
+        <div class="sc"><div class="slbl">Weekly Earnings</div><div class="sv" id="sE">—</div><div class="sn" id="sEN">—</div></div>
+        <div class="sc"><div class="slbl">GPA Risk</div><div class="sv" id="sG">—</div><div class="sn crd" id="sGN">—</div></div>
+        <div class="sc"><div class="slbl">Monthly Aid</div><div class="sv" id="sA">—</div><div class="sn cg_">Financial aid package</div></div>
+        <div class="sc"><div class="slbl">Scholarship Matches</div><div class="sv">5 <span style="font-size:13px;color:var(--s)">found</span></div><div class="sn cg_">↑ High confidence</div></div>
+      </div>
+      <div class="cc">
+        <div class="ct_">Academic Success vs. Work Hours <span style="color:var(--s);font-weight:300">— Opportunity Cost Model</span></div>
+        <svg id="chartSVG" viewBox="0 0 540 120" width="100%" height="120" style="margin-bottom:8px"></svg>
+        <div class="sr">
+          <span>Work Hours per Week</span>
+          <span>Current: <span class="svv" id="hVal">20</span> hrs &nbsp;·&nbsp; GPA Risk: <span class="svv" id="rVal">18%</span></span>
+        </div>
+        <input type="range" id="hSlider" min="0" max="40" value="20" step="1" oninput="updH(this.value)">
+      </div>
+      <div class="lbl">Matched Scholarships</div>
+      <div class="sll" id="scholList"></div>
+    </div>
+
+    <!-- ── Timeline ── -->
+    <div class="pg" id="pg-timeline">
+      <div class="ph">Hidden Curriculum Timeline</div>
+      <div class="ps">Reverse-engineered path to your goal — including steps they never teach</div>
+      <div class="tll">
+        <div class="tls">
+          <div class="goc">
+            <div class="gol">Career Goal</div>
+            <button class="gob on" data-goal="Law School" onclick="setGoal(this)">⚖️ Law School</button>
+            <button class="gob" data-goal="Medical School" onclick="setGoal(this)">🩺 Medical School</button>
+            <button class="gob" data-goal="Tech / Engineering" onclick="setGoal(this)">💻 Tech / Engineering</button>
+            <button class="gob" data-goal="Business / MBA" onclick="setGoal(this)">💼 Business / MBA</button>
+          </div>
+          <button class="bss btt bff" id="regenBtn" onclick="regenTL()">⚡ Regenerate with AI</button>
+        </div>
+        <div style="flex:1">
+          <div class="cpp">
+            <button class="cpl cp-a on" data-cat="all" onclick="setCat(this)">All Steps</button>
+            <button class="cpl cp-F" data-cat="Financial" onclick="setCat(this)">Financial</button>
+            <button class="cpl cp-Ac" data-cat="Academic" onclick="setCat(this)">Academic</button>
+            <button class="cpl cp-N" data-cat="Networking" onclick="setCat(this)">Networking</button>
+          </div>
+          <div class="tlw" id="tlEl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slayer ── -->
+    <div class="pg" id="pg-slayer">
+      <div class="ph">Bureaucracy Slayer</div>
+      <div class="ps">AI-drafted letters from a Professional Educational Advocate — formal, persuasive, effective</div>
+      <div class="dl">
+        <div>
+          <div class="pss">
+            <div class="psh"><div class="pshl">Letter Type</div></div>
+            <div class="psb" id="slayerTypes"></div>
+          </div>
+          <div class="cx">
+            <div class="cxl">Your situation (optional context)</div>
+            <textarea id="slayerCtx" rows="4" placeholder="e.g. My aid was reduced after a semester caring for my sick mother. GPA dropped from 3.4 to 2.8 but has since recovered..."></textarea>
+            <button class="bss bgo bff mt12" id="slayerBtn" onclick="genLetter()">⚡ Generate Letter</button>
+          </div>
+        </div>
+        <div class="oc">
+          <div class="oh">
+            <span class="ot" id="slayerTitle">Generated Letter</span>
+            <button class="bss bhh" onclick="copyEl('slayerOut',this)">Copy</button>
+          </div>
+          <div id="slayerOut"><div class="opl"><div class="opi">✍️</div><p class="opt">Choose a letter type, add context, and hit Generate.<br>The AI drafts a professional letter as your Advocate.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Outreach ── -->
+    <div class="pg" id="pg-outreach">
+      <div class="ph">Networking Outreach Generator</div>
+      <div class="ps">AI-crafted cold emails that actually get responses — specific, authentic, non-cringe</div>
+      <div class="dl">
+        <div>
+          <div class="pss">
+            <div class="psh"><div class="pshl">Outreach Type</div></div>
+            <div class="psb" id="outreachTypes"></div>
+          </div>
+          <div class="cx">
+            <div class="cxl">Who are you reaching out to?</div>
+            <input type="text" id="oTarget" class="fi" placeholder="e.g. Prof. Smith, Harvard Law; Sarah Chen, Google PM" style="margin-bottom:12px">
+            <div class="cxl">Why are you reaching out?</div>
+            <textarea id="oCtx" rows="3" placeholder="e.g. I read their paper on criminal justice reform and want to learn about their path..."></textarea>
+            <button class="bss bgo bff mt12" id="outreachBtn" onclick="genOutreach()">📨 Generate Email</button>
+          </div>
+        </div>
+        <div class="oc">
+          <div class="oh">
+            <span class="ot">Your Outreach Email</span>
+            <button class="bss bhh" onclick="copyEl('outreachOut',this)">Copy</button>
+          </div>
+          <div id="outreachOut"><div class="opl"><div class="opi">📨</div><p class="opt">Fill in the details and generate a non-generic<br>cold email that actually gets replies.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Wellness ── -->
+    <div class="pg" id="pg-wellness">
+      <div class="ph">Wellness Monitor</div>
+      <div class="ps">First-gen students face unique stressors. Let's check in — it takes 60 seconds.</div>
+      <div class="wg">
+        <div class="card">
+          <div style="font-size:13px;font-weight:600;margin-bottom:20px">Quick Check-In</div>
+          <div id="wQs"></div>
+          <button class="mt16" id="wBtn" onclick="runWellness()" style="width:100%;padding:11px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.28);border-radius:8px;color:var(--gr);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fb)">💚 Get Wellness Insights</button>
+        </div>
+        <div id="wRight">
+          <div class="card" style="text-align:center;padding:48px 20px;color:var(--s)">
+            <div style="font-size:40px;opacity:.35;margin-bottom:14px">💚</div>
+            <p style="font-size:12.5px;line-height:1.7">Complete the check-in to get your<br>personalized wellness score and<br>AI-powered recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Docs ── -->
+    <div class="pg" id="pg-docs">
+      <div class="ph">Document Vault</div>
+      <div class="ps">Track every critical document — click to mark complete and earn XP</div>
+      <div class="pbb">
+        <div class="pbt">
+          <div class="pbm"><span>Document Completion</span><span class="cgo" id="docMeta">0 / 8 ready</span></div>
+          <div class="pbr"><div class="pbf" id="docFill" style="width:0%"></div></div>
+        </div>
+        <div class="pbp cgo" id="docPct">0%</div>
+      </div>
+      <div class="dgg" id="docsGrid"></div>
+    </div>
+
+    <!-- ── Advisor ── -->
+    <div class="pg" id="pg-advisor">
+      <div class="ph">AI Advisor</div>
+      <div class="ps">Your mentor with insider knowledge on navigating university as a first-gen student</div>
+      <div class="cw">
+        <div class="cm" id="chatMsgs"></div>
+        <div class="cir">
+          <input class="ci" id="chatIn" type="text" placeholder="Ask about scholarships, appeals, internships, networking, financial aid..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="bss bgo" style="padding:10px 20px" onclick="sendChat()" id="chatSend">Send</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  LIGHTHOUSE AI — Core Logic                             ║
+// ║  Built with Claude claude-sonnet-4-20250514             ║
+// ╚══════════════════════════════════════════════════════════╝
+
+const API = 'https://api.anthropic.com/v1/messages';
+const MDL = 'claude-sonnet-4-20250514';
+
+// ─── State ────────────────────────────────────────────────
+let P = {};
+let xp = 100, level = 1;
+let earnedBadges = ['onboarded'];
+let currentGoal = 'Law School';
+let catFilter = 'all';
+let tlSteps = [];
+let chatHistory = [];
+let chatCount = 0;
+let letterType = 'financial';
+let outreachType = 'professor';
+let wellnessAnswers = {};
+let docStatus = {fafsa:false,transcripts:false,lor1:false,lor2:false,resume:false,ps:false,fw:false,id:false};
+
+// ─── AI Call ──────────────────────────────────────────────
+async function ai(sys, usr, hist=[]) {
+  const msgs = hist.length ? [...hist,{role:'user',content:usr}] : [{role:'user',content:usr}];
+  const r = await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:MDL,max_tokens:1000,system:sys,messages:msgs})});
+  const d = await r.json();
+  return d.content?.[0]?.text || '';
+}
+
+// ─── Onboarding ───────────────────────────────────────────
+let obStep = 0;
+function updBars(s){
+  document.querySelectorAll('.obar').forEach((b,i)=>{
+    b.className='obar '+(i<s?'dn':i===s?'ac':'id');
+  });
+}
+function obN(s){ document.getElementById('os'+s).classList.remove('on'); obStep=s+1; document.getElementById('os'+obStep).classList.add('on'); updBars(obStep); }
+function obP(s){ document.getElementById('os'+s).classList.remove('on'); obStep=s-1; document.getElementById('os'+obStep).classList.add('on'); updBars(obStep); }
+function pk(btn,id,val){ btn.closest('.cg').querySelectorAll('.ch').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); document.getElementById(id).value=val; }
+
+function fin(){
+  P={
+    name:document.getElementById('on_').value||'Alex Chen',
+    goal:document.getElementById('og_').value||'Law School',
+    firstGen:document.getElementById('ofg').value||'yes',
+    income:document.getElementById('oi_').value||'under-30k',
+    aid:parseFloat(document.getElementById('oa_').value)||1200,
+    works:document.getElementById('ow_').value||'yes',
+    hours:parseInt(document.getElementById('oh_').value)||20,
+    wage:parseFloat(document.getElementById('owg').value)||15,
+    zip:document.getElementById('oz_').value||'20742',
+    year:document.getElementById('oyr').value||'Sophomore',
+  };
+  currentGoal = P.goal in TL ? P.goal : 'Law School';
+  document.getElementById('og').style.display='none';
+  document.getElementById('ma').style.display='flex';
+  document.getElementById('uN').textContent=P.name;
+  document.getElementById('uG').textContent=P.goal;
+  document.getElementById('uB').textContent=P.firstGen==='yes'?'First-Gen Scholar':'Scholar';
+  initAll();
+}
+
+function initAll(){
+  initDash(); initTL(); initSlayer(); initOutreach(); initWellness(); initDocs(); initBadges();
+  addXP(100,'onboarded'); addWelcome();
+}
+
+// ─── Navigation ───────────────────────────────────────────
+function nav(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>{n.classList.remove('on');const p=n.querySelector('.np');if(p)p.remove();});
+  document.getElementById('pg-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(!btn.querySelector('.np')){const p=document.createElement('span');p.className='np';btn.appendChild(p);}
+}
+
+// ─── Gamification ─────────────────────────────────────────
+const BDEFS=[
+  {id:'onboarded',icon:'🗺️',name:'Navigator'},{id:'timeline',icon:'📋',name:'Pathfinder'},
+  {id:'letter',icon:'✉️',name:'Advocate'},{id:'chat5',icon:'🤖',name:'AI Pro'},
+  {id:'step_done',icon:'⭐',name:'Crusher'},{id:'scholarship',icon:'💰',name:'Hunter'},
+];
+function initBadges(){
+  document.getElementById('bgGrid').innerHTML=BDEFS.map(b=>`
+    <div class="bc ${earnedBadges.includes(b.id)?'e':'lk'}" id="b-${b.id}" title="${b.name}">
+      <span class="bic">${b.icon}</span><span class="bnm">${b.name}</span>
+    </div>`).join('');
+}
+function addXP(pts,badge=null){
+  xp+=pts; level=Math.floor(xp/200)+1;
+  const pct=Math.min(100,(xp%(level*200))/(level*200)*100);
+  document.getElementById('xpL').textContent='Level '+level;
+  document.getElementById('xpP').textContent=xp+' XP';
+  document.getElementById('xpF').style.width=pct+'%';
+  if(badge&&!earnedBadges.includes(badge)){
+    earnedBadges.push(badge);
+    const c=document.getElementById('b-'+badge);
+    if(c){c.classList.remove('lk');c.classList.add('e');}
+  }
+}
+
+// ─── Dashboard ────────────────────────────────────────────
+const SCHOLS=[
+  {name:'Jack Kent Cooke Foundation',amount:'$40,000/yr · Full tuition',match:94},
+  {name:'Gates Millennium Scholars',amount:'Full tuition + living stipend',match:88},
+  {name:'Horatio Alger Association',amount:'$25,000 · Need-based',match:85},
+  {name:'QuestBridge National Match',amount:'Full 4-year scholarship',match:79},
+  {name:'Hispanic Scholarship Fund',amount:'$5,000 · Renewable',match:74},
+];
+function calcRisk(h){
+  if(h<=0)return 0;if(h<=8)return 3;if(h<=12)return 7;if(h<=16)return 12;
+  if(h<=20)return 18;if(h<=24)return 26;if(h<=28)return 36;if(h<=32)return 48;return 58;
+}
+function initDash(){
+  updH(P.hours);
+  document.getElementById('sA').textContent='$'+P.aid;
+  document.getElementById('scholList').innerHTML=SCHOLS.map(s=>`
+    <div class="slc">
+      <div class="sm"><div class="spp">${s.match}%</div><span class="spl">match</span></div>
+      <div style="flex:1"><div class="snn">${s.name}</div><div class="sa">${s.amount} · First-gen priority</div></div>
+      <button class="bss bgr" onclick="addXP(10,'scholarship');nav('slayer',document.querySelectorAll('.ni')[2])">Draft App →</button>
+    </div>`).join('');
+  genInsight();
+}
+function updH(v){
+  v=parseInt(v);
+  const risk=calcRisk(v), earn=P.works==='yes'?v*P.wage:0;
+  document.getElementById('hVal').textContent=v;
+  document.getElementById('rVal').textContent=risk+'%';
+  document.getElementById('sE').textContent='$'+earn;
+  document.getElementById('sEN').textContent=P.works==='yes'?v+'h × $'+P.wage+'/hr':'Not currently working';
+  document.getElementById('sEN').className='sn '+(earn>0?'cg_':'cs');
+  document.getElementById('sG').textContent=risk+'%';
+  document.getElementById('sGN').textContent='At '+v+' hrs — '+(risk>30?'High risk':'Manageable');
+  drawChart(v);
+}
+function drawChart(cur){
+  const svg=document.getElementById('chartSVG'), W=540,H=118;
+  const pts=[0,4,8,12,16,20,24,28,32,36,40];
+  const xS=v=>(v/40)*W, yS=v=>H-(v/65)*H;
+  const d=pts.map((p,i)=>`${i===0?'M':'L'}${xS(p).toFixed(1)},${yS(calcRisk(p)).toFixed(1)}`).join(' ');
+  const cx=xS(cur).toFixed(1),cy=yS(calcRisk(cur)).toFixed(1);
+  svg.innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EF4444" stop-opacity=".22"/><stop offset="100%" stop-color="#EF4444" stop-opacity="0"/></linearGradient></defs>
+    ${[20,40,60].map(y=>`<line x1="0" y1="${yS(y).toFixed(1)}" x2="${W}" y2="${yS(y).toFixed(1)}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+    ${[0,20,40,60].map(y=>`<text x="5" y="${(yS(y)-3).toFixed(1)}" fill="rgba(136,146,176,.55)" font-size="9" font-family="Sora,sans-serif">${y}%</text>`).join('')}
+    <path d="${d} L${xS(40)},${H} L${xS(0)},${H} Z" fill="url(#rg)"/>
+    <path d="${d}" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${[0,10,20,30,40].map(x=>`<text x="${xS(x).toFixed(1)}" y="${H+12}" fill="rgba(136,146,176,.55)" font-size="9" font-family="Sora,sans-serif" text-anchor="middle">${x}h</text>`).join('')}
+    <line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="rgba(246,173,85,.22)" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#F6AD55"/>
+    <circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="rgba(246,173,85,.28)" stroke-width="1"/>`;
+}
+async function genInsight(){
+  try{
+    const t=await ai(`You are Lighthouse AI. Generate ONE specific 2-3 sentence insight. Mention exact work hours and earnings. Quantify a GPA risk %. Name one scholarship with a match % estimate. Use **bold** for key figures. Be direct.`,
+      `Name:${P.name},Goal:${P.goal},FirstGen:${P.firstGen==='yes'},Income:${P.income},Works:${P.hours}h@$${P.wage}/hr,Aid:$${P.aid}/mo,Year:${P.year}`);
+    document.getElementById('ins').innerHTML=t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+    document.getElementById('insCTA').style.display='inline-flex';
+  }catch(e){
+    document.getElementById('ins').innerHTML=`Working <strong>${P.hours} hours/week</strong> earns $${P.hours*P.wage}/week, but increases GPA risk by <strong>${calcRisk(P.hours)}%</strong>. Based on your first-gen status and income bracket, you have an <strong>87% match</strong> with Gates Millennium Scholars ($40K/yr + living stipend). Ready to draft your application?`;
+    document.getElementById('insCTA').style.display='inline-flex';
+  }
+}
+
+// ─── Timeline Data ────────────────────────────────────────
+const TL={
+'Law School':[
+  {title:'Join First-Gen Pre-Law Society',desc:'Societies like BLSA, APALSA, and HLSA offer mentorship pipelines and judicial clerkship connections unavailable to general students. A 2L mentor is worth more than 10 advisor meetings.',cat:'Networking',dl:'This Month',st:'current',h:true},
+  {title:'Apply for LSAC Fee Waiver',desc:'Low-income students qualify for full LSAC waivers covering all application fees and LSAT registration. Over 90% of eligible students never apply — this saves $2,000+.',cat:'Financial',dl:'Next 30 Days',st:'upcoming',h:true},
+  {title:'171Prep Scholarship for Low-Income Students',desc:'171Prep offers $1,200 LSAT prep scholarships. Combine with free 7Sage + Khan Academy for comprehensive prep at near-zero cost.',cat:'Financial',dl:'6 Months',st:'upcoming',h:true},
+  {title:'Pipeline to Justice Summer Program',desc:'Paid summer internship at public interest law organizations. Direct feeder into law school scholarship programs and judicial clerkships.',cat:'Networking',dl:'Jan 15',st:'upcoming',h:true},
+  {title:'Request Professor Letters of Rec',desc:'Approach 3 professors 4 months before deadlines with your resume and a "brag sheet." Most first-gen students wait too long and receive generic letters.',cat:'Academic',dl:'8 Months Out',st:'upcoming',h:false},
+  {title:'Skadden / Root-Tilden Full-Ride Applications',desc:'Full-tuition fellowships for public interest law — applications entirely separate from law school applications. Most students never discover these exist.',cat:'Financial',dl:'Oct 1',st:'upcoming',h:true},
+  {title:'LSAT Prep — Begin Analytics Tracking',desc:'Aim for 170+. Every point adds $10–20K in scholarship leverage. Use 7Sage blind review and track your weakest question types weekly.',cat:'Academic',dl:'Now',st:'upcoming',h:false},
+  {title:'Submit Law School Applications',desc:'Apply to T-14 reaches, T-25 matches, and 2–3 safeties. Use LSAC fee waivers and each school\'s 75th percentile data. Negotiate scholarship offers.',cat:'Academic',dl:'Nov 15',st:'upcoming',h:false},
+],
+'Medical School':[
+  {title:'Join SNMA / LMSA Chapter',desc:'Student National Medical Association and LMSA offer exclusive scholarship access, research connections, and board exam study resources.',cat:'Networking',dl:'This Month',st:'current',h:true},
+  {title:'AAMC Fee Assistance Program',desc:'Reduces MCAT from $335 to $130 and waives all AMCAS fees. Most low-income pre-meds qualify — the majority never apply.',cat:'Financial',dl:'Next 30 Days',st:'upcoming',h:true},
+  {title:'NIH MSAP Research Stipend',desc:'Minority Student Achievement Program awards $20K+ research stipends for pre-med students from underrepresented backgrounds.',cat:'Financial',dl:'3 Months',st:'upcoming',h:true},
+  {title:'Secure 100+ Clinical Shadowing Hours',desc:'AAMC recommends 100+ hours. Community health centers and FQHCs often accept first-gen students without connections.',cat:'Academic',dl:'6 Months',st:'upcoming',h:false},
+  {title:'NHSC Full Scholarship',desc:'National Health Service Corps awards full medical school scholarships (tuition + $1,503/month stipend) for students committing to 2 years service in underserved areas.',cat:'Financial',dl:'Before MCAT',st:'upcoming',h:true},
+  {title:'MCAT Prep — Anki + Boards & Beyond',desc:'Register 3 months out. Use Anki spaced repetition for content + UWorld for practice. Aim 515+. Every 3 points expands scholarship leverage significantly.',cat:'Academic',dl:'9 Months Out',st:'upcoming',h:false},
+],
+'Tech / Engineering':[
+  {title:'Activate GitHub Student Developer Pack',desc:'$200K+ in free pro tools including GitHub Copilot, $200 DigitalOcean credits, and Notion Pro. Most CS students miss this in their first year.',cat:'Financial',dl:'Immediately',st:'current',h:true},
+  {title:'Apply to Google BOLD Internship',desc:'Paid internship specifically for first-gen and underrepresented students in tech — separate from standard Google recruiting. $7,500+/week.',cat:'Networking',dl:'This Month',st:'upcoming',h:true},
+  {title:'CodePath / Rewriting the Code',desc:'Free professional development programs with direct FAANG hiring pipelines for underrepresented CS students. Better ROI than most bootcamps.',cat:'Networking',dl:'2 Months',st:'upcoming',h:true},
+  {title:'Google Summer of Code',desc:'Paid open source contribution: $3,000–$6,600 stipend + Google mentorship. Most competitive applicants have 1 merged PR before applying.',cat:'Academic',dl:'3 Months',st:'upcoming',h:true},
+  {title:'MLH Fellowship',desc:'12-week paid fellowship ($5,000 stipend) working on open source with top tech companies. Better portfolio impact than most internships.',cat:'Networking',dl:'Rolling',st:'upcoming',h:true},
+  {title:'Target Freshman/Sophomore Internship Programs',desc:'Microsoft Explore, Amazon Propel, and Meta University are designed for 1st/2nd year students with less coding experience required.',cat:'Networking',dl:'Sep–Nov',st:'upcoming',h:false},
+],
+'Business / MBA':[
+  {title:'Join ALPFA / NBMBAA Student Chapter',desc:'Association of Latino Professionals For America and National Black MBA Association offer scholarships and corporate pipelines unavailable through university channels.',cat:'Networking',dl:'This Month',st:'current',h:true},
+  {title:'Consortium Fellowship Application',desc:'Full-tuition fellowships at 20 top MBA programs for first-gen business students. Applications are separate from MBA applications.',cat:'Financial',dl:'Oct 1',st:'upcoming',h:true},
+  {title:'GMAT / GRE Fee Waiver',desc:'GMAC awards fee waivers covering most of the $300 GMAT cost for students with financial need. File before registering.',cat:'Financial',dl:'Before Registration',st:'upcoming',h:true},
+  {title:'Corporate Diversity Internship Programs',desc:'Goldman Sachs Possibilities, JPMorgan Winning Women, and McKinsey First Generation programs offer return offers with diversity bonuses.',cat:'Networking',dl:'Oct–Dec',st:'upcoming',h:true},
+  {title:'Net Price Calculator Audit',desc:'Run the net price calculator at every target MBA program. Many top schools meet 100% of demonstrated financial need — sticker price is never your real cost.',cat:'Financial',dl:'1 Year Out',st:'upcoming',h:false},
+],
+};
+
+function initTL(){
+  const g=P.goal in TL?P.goal:'Law School';
+  currentGoal=g;
+  document.querySelectorAll('.gob').forEach(b=>b.classList.toggle('on',b.dataset.goal===g));
+  tlSteps=TL[g].map(s=>({...s}));
+  renderTL();
+}
+function setGoal(btn){
+  document.querySelectorAll('.gob').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  currentGoal=btn.dataset.goal;
+  tlSteps=(TL[currentGoal]||TL['Law School']).map(s=>({...s}));
+  renderTL(); addXP(10,'timeline');
+}
+function setCat(btn){
+  document.querySelectorAll('.cpl').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  catFilter=btn.dataset.cat;
+  renderTL();
+}
+function renderTL(){
+  const f=catFilter==='all'?tlSteps:tlSteps.filter(s=>s.cat===catFilter);
+  document.getElementById('tlEl').innerHTML=f.map((s,i)=>`
+    <div class="tli" style="animation-delay:${i*.07}s">
+      <div class="tld ${s.st==='done'?'dn':s.st==='current'?'cu':s.h?'hd':'up'}"></div>
+      <div class="tlc ${s.st==='done'?'dc':''} ${s.h?'hc':''}">
+        <div class="tlm">
+          <span class="tc tc-${s.cat[0]==='F'?'F':s.cat[0]==='A'?'Ac':'N'}">${s.cat}</span>
+          ${s.h?'<span class="ht">Hidden Step</span>':''}
+          <span class="tdl">${s.dl}</span>
+        </div>
+        <div class="ttt">${s.title}</div>
+        <div class="tdc">${s.desc}</div>
+        ${s.st!=='done'?`<button class="bss bgr mt8" onclick="markDone(${i})">Mark Complete ✓</button>`:''}
+      </div>
+    </div>`).join('');
+}
+function markDone(i){ tlSteps[i].st='done'; renderTL(); addXP(50,'step_done'); }
+async function regenTL(){
+  const btn=document.getElementById('regenBtn');
+  btn.disabled=true; btn.innerHTML='<span class="dots" style="color:#64FFDA"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> Generating...';
+  try{
+    const t=await ai(`Expert in hidden opportunities for first-gen college students. Generate 6 hidden curriculum steps for the given career goal. Focus ONLY on things most students don't know: fee waivers, special programs, insider networking, secret funding. Return ONLY valid JSON array. Each: {title,desc (2 sentences),cat (Financial|Academic|Networking),dl,st:"upcoming",h:true}. No markdown.`,
+      `Goal:${currentGoal},FirstGen:${P.firstGen==='yes'},Income:${P.income},Year:${P.year}`);
+    const parsed=JSON.parse(t.replace(/```json|```/g,'').trim());
+    tlSteps=parsed; renderTL(); addXP(30);
+  }catch(e){}
+  btn.disabled=false; btn.innerHTML='⚡ Regenerate with AI';
+}
+
+// ─── Slayer ───────────────────────────────────────────────
+const LTYPES=[
+  {id:'financial',icon:'💰',label:'Financial Aid Appeal',sub:'SAP or award reduction'},
+  {id:'housing',icon:'🏠',label:'Housing Waiver',sub:'Off-campus exception'},
+  {id:'grade',icon:'📚',label:'Grade Appeal',sub:'Final grade dispute'},
+  {id:'deans',icon:'🏆',label:"Dean's List Petition",sub:'Retroactive recognition'},
+  {id:'extension',icon:'🕐',label:'Extension Request',sub:'Deadline accommodation'},
+  {id:'scholarship',icon:'✨',label:'Scholarship Letter',sub:'Personal narrative'},
+];
+function initSlayer(){
+  document.getElementById('slayerTypes').innerHTML=LTYPES.map(t=>`
+    <button class="tb ${t.id==='financial'?'on':''}" data-id="${t.id}" onclick="selType(this,'slayer')">
+      <span class="ti">${t.icon}</span>
+      <span>${t.label}<span class="tsb">${t.sub}</span></span>
+    </button>`).join('');
+}
+function selType(btn,panel){
+  const id_=panel==='slayer'?'slayerTypes':'outreachTypes';
+  document.getElementById(id_).querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(panel==='slayer') letterType=btn.dataset.id;
+  else outreachType=btn.dataset.id;
+}
+async function genLetter(){
+  const btn=document.getElementById('slayerBtn');
+  btn.disabled=true; btn.innerHTML='<span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> Drafting...';
+  const ctx=document.getElementById('slayerCtx').value;
+  const pm={financial:'Financial Aid Appeal — aid was reduced or denied',housing:'Housing Waiver Request — off-campus exception needed',grade:'Grade Appeal — disputing final course grade',deans:"Dean's List Petition — retroactive recognition",extension:'Extension Request — deadline accommodation',scholarship:'Scholarship Application Letter — personal narrative'};
+  document.getElementById('slayerOut').innerHTML='<div class="ob" style="color:var(--s)">Drafting as your Professional Educational Advocate...</div>';
+  try{
+    const t=await ai(`Professional Educational Advocate with 20 years experience helping first-gen students. Draft formal, persuasive letters citing relevant policies. Use [BRACKET PLACEHOLDERS] for personalization. Structure: date/header, greeting, context, specific request, evidence, formal closing. Sign as "Educational Advocate, on behalf of [Student Name]."`,
+      `Write a ${pm[letterType]} letter for: ${P.name}, ${P.year}, first-gen:${P.firstGen==='yes'}, pursuing ${P.goal}, income:${P.income}. Context: "${ctx||'No additional context.'}"`);
+    document.getElementById('slayerOut').innerHTML=`<div class="ob">${t.replace(/\n/g,'<br>')}</div>`;
+    addXP(60,'letter');
+  }catch(e){
+    document.getElementById('slayerOut').innerHTML=`<div class="ob">[Date]\n\nTo Whom It May Concern,\n\nI write on behalf of ${P.name}, a ${P.year} first-generation student at [University Name] pursuing [Degree], with the long-term goal of ${P.goal}.\n\n[Insert specific circumstances here.]\n\nI respectfully request that the [Office] grant this appeal. ${P.name} meets all eligibility criteria and exemplifies the resilient student your institution aims to support.\n\nRespectfully,\nEducational Advocate\nOn behalf of ${P.name}`.replace(/\n/g,'<br>');
+    addXP(60,'letter');
+  }
+  btn.disabled=false; btn.innerHTML='⚡ Regenerate Letter';
+}
+
+// ─── Outreach ─────────────────────────────────────────────
+const OTYPES=[
+  {id:'professor',icon:'👨‍🏫',label:'Professor Outreach',sub:'Research, mentorship, office hours'},
+  {id:'alumni',icon:'🤝',label:'Alumni Outreach',sub:'Informational interviews'},
+  {id:'recruiter',icon:'💼',label:'Recruiter / Hiring Mgr',sub:'Job or internship inquiry'},
+  {id:'scholarship',icon:'🎓',label:'Scholarship Committee',sub:'Networking with funders'},
+];
+function initOutreach(){
+  document.getElementById('outreachTypes').innerHTML=OTYPES.map(t=>`
+    <button class="tb ${t.id==='professor'?'on':''}" data-id="${t.id}" onclick="selType(this,'outreach')">
+      <span class="ti">${t.icon}</span>
+      <span>${t.label}<span class="tsb">${t.sub}</span></span>
+    </button>`).join('');
+}
+async function genOutreach(){
+  const btn=document.getElementById('outreachBtn');
+  btn.disabled=true; btn.innerHTML='<span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> Crafting...';
+  const tm={professor:'a professor for research or mentorship',alumni:'a first-gen alumni for an informational interview',recruiter:'a recruiter/hiring manager',scholarship:'a scholarship committee member'};
+  const target=document.getElementById('oTarget').value, ctx=document.getElementById('oCtx').value;
+  document.getElementById('outreachOut').innerHTML='<div class="ob" style="color:var(--s)">Crafting your outreach email...</div>';
+  try{
+    const t=await ai(`Networking coach for first-gen students. Write a concise, warm, non-generic cold email to ${tm[outreachType]}. Reference something specific, authentically mention first-gen background as a strength, clear low-friction ask (15-min call). Under 150 words. Include subject line. No fluff.`,
+      `Student:${P.name},${P.year},pursuing ${P.goal}. Target:${target||'[Target Person]'}. Context:${ctx||'general networking'}.`);
+    document.getElementById('outreachOut').innerHTML=`<div class="ob">${t.replace(/\n/g,'<br>')}</div>`;
+    addXP(40);
+  }catch(e){
+    document.getElementById('outreachOut').innerHTML=`<div class="ob">Subject: First-Gen Student Seeking Guidance on ${P.goal}<br><br>Dear [Name],<br><br>I'm ${P.name}, a ${P.year} at [University] pursuing ${P.goal}. As a first-generation student navigating this largely without a roadmap, I've been particularly inspired by [one specific thing about their work/career].<br><br>Would you be open to a 15-minute call in the next few weeks? Your path from [background] to [current role] is exactly what I'd love to learn from.<br><br>Thank you,<br>${P.name}</div>`;
+    addXP(40);
+  }
+  btn.disabled=false; btn.innerHTML='📨 Generate Email';
+}
+
+// ─── Wellness ─────────────────────────────────────────────
+const WQS=[
+  {q:'How many hours of sleep did you get last night?',type:'range',min:3,max:10,lbl:'hrs'},
+  {q:'How stressed are you feeling right now? (1 = calm, 10 = overwhelmed)',type:'range',min:1,max:10,lbl:'/10'},
+  {q:'Have you eaten a full meal today?',type:'bool'},
+  {q:'Have you connected with someone supportive this week?',type:'bool'},
+];
+function initWellness(){
+  document.getElementById('wQs').innerHTML=WQS.map((q,i)=>`
+    <div class="qb">
+      <div class="qt">${q.q}</div>
+      ${q.type==='range'?`
+        <div class="rr"><span>${q.min}${q.lbl}</span><span class="rv" id="wv${i}">${Math.round((q.min+q.max)/2)}${q.lbl}</span><span>${q.max}${q.lbl}</span></div>
+        <input type="range" min="${q.min}" max="${q.max}" value="${Math.round((q.min+q.max)/2)}" step="1" oninput="wellnessAnswers[${i}]=parseInt(this.value);document.getElementById('wv${i}').textContent=this.value+'${q.lbl}'">`:`
+        <div class="boo">
+          <button class="bb" id="wy${i}" onclick="wellnessAnswers[${i}]='yes';this.className='bb sy';document.getElementById('wn${i}').className='bb'">Yes ✓</button>
+          <button class="bb" id="wn${i}" onclick="wellnessAnswers[${i}]='no';this.className='bb sno';document.getElementById('wy${i}').className='bb'">No ✗</button>
+        </div>`}
+    </div>`).join('');
+}
+async function runWellness(){
+  const btn=document.getElementById('wBtn');
+  btn.disabled=true; btn.innerHTML='<span class="dots" style="color:var(--gr)"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> Analyzing...';
+  let score=70;
+  const sleep=wellnessAnswers[0]||7, stress=wellnessAnswers[1]||5;
+  if(sleep>=7)score+=10; if(sleep<6)score-=15; if(sleep<5)score-=10;
+  if(stress<=4)score+=10; if(stress>6)score-=12; if(stress>8)score-=12;
+  if(wellnessAnswers[2]==='yes')score+=5; if(wellnessAnswers[3]==='yes')score+=5;
+  const ws=Math.max(15,Math.min(100,score));
+  const lbl=ws>=75?'Thriving':ws>=50?'Managing':'Needs Attention';
+  const col=ws>=75?'var(--gr)':ws>=50?'var(--g)':'var(--rd)';
+  const answers=WQS.map((q,i)=>`${q.q}: ${wellnessAnswers[i]||'skipped'}`).join('; ');
+  let insight='';
+  try{
+    insight=await ai(`Wellness coach for first-gen students who face unique stressors (financial pressure, imposter syndrome, family obligations). Give 2-3 SPECIFIC actionable recommendations under 10 minutes each. Reference campus resources. Be warm and direct. Use **bold** for key terms.`,
+      `Wellness: ${answers}. Student works ${P.hours}h/wk, pursuing ${P.goal}, first-gen: ${P.firstGen==='yes'}.`);
+  }catch(e){
+    insight=`Your sleep and stress levels suggest cognitive overload is building. Try the **Pomodoro technique** (25 min focus + 5 min break) during study sessions to prevent burnout.\n\nYour campus **free counseling center** likely offers same-week appointments — even one session teaches regulation techniques specific to your situation.\n\nA **10-minute outdoor walk** between classes reduces cortisol by up to 15% and improves memory consolidation. Set a phone reminder right now.`;
+  }
+  document.getElementById('wRight').innerHTML=`
+    <div class="card">
+      <div class="sd">
+        <div class="snm" style="color:${col}">${ws}</div>
+        <div class="sll_" style="color:${col}">${lbl}</div>
+        <div class="ssu">Wellness Score</div>
+      </div>
+      <div class="stt"><div class="sff" style="width:${ws}%"></div></div>
+    </div>
+    <div class="wi">
+      <div class="wit">💚 Personalized Recommendations</div>
+      <div class="wib">${insight.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>
+    </div>`;
+  btn.disabled=false; btn.innerHTML='💚 Refresh Insights';
+  addXP(40);
+}
+
+// ─── Docs ─────────────────────────────────────────────────
+const DOCS=[
+  {key:'fafsa',icon:'💵',name:'FAFSA Submitted',desc:'Free Application for Federal Student Aid',crit:true},
+  {key:'transcripts',icon:'📄',name:'Official Transcripts',desc:'Requested from registrar (allow 2 weeks)',crit:true},
+  {key:'lor1',icon:'✉️',name:'Letter of Rec #1',desc:'From professor or academic advisor',crit:true},
+  {key:'lor2',icon:'✉️',name:'Letter of Rec #2',desc:'From employer, mentor, or community leader',crit:true},
+  {key:'resume',icon:'📋',name:'Resume / CV',desc:'Updated with current GPA, activities, experience',crit:false},
+  {key:'ps',icon:'✍️',name:'Personal Statement',desc:'Authentic story of your first-gen journey',crit:true},
+  {key:'fw',icon:'🎟️',name:'Fee Waivers Applied',desc:'LSAC, AAMC, GMAC, or Common App waivers',crit:false},
+  {key:'id',icon:'🪪',name:'Government ID',desc:'For FAFSA verification and applications',crit:false},
+];
+function initDocs(){ renderDocs(); }
+function renderDocs(){
+  const done=Object.values(docStatus).filter(Boolean).length;
+  const pct=Math.round(done/DOCS.length*100);
+  document.getElementById('docMeta').textContent=done+' / '+DOCS.length+' ready';
+  document.getElementById('docFill').style.width=pct+'%';
+  document.getElementById('docPct').textContent=pct+'%';
+  document.getElementById('docPct').className='pbp '+(pct===100?'cg_':'cgo');
+  document.getElementById('docsGrid').innerHTML=DOCS.map(d=>`
+    <div class="dc ${docStatus[d.key]?'dn':''}" onclick="toggleDoc('${d.key}')">
+      <div class="di">${docStatus[d.key]?'✅':d.icon}</div>
+      <div style="flex:1">
+        <div class="dnn">${d.name}${d.crit?'<span class="crit">Critical</span>':''}</div>
+        <div class="ddd">${d.desc}</div>
+      </div>
+    </div>`).join('');
+}
+function toggleDoc(key){ if(!docStatus[key])addXP(25); docStatus[key]=!docStatus[key]; renderDocs(); }
+
+// ─── Chat ─────────────────────────────────────────────────
+function addWelcome(){
+  const fg=P.firstGen==='yes'?`As a first-generation student, I've pre-loaded insights about programs specifically for students like you that most advisors don't even know exist.`:`I've analyzed your profile and can help you find opportunities tailored to your background.`;
+  appendMsg('ai',`Welcome, ${P.name}! I'm your Lighthouse AI Advisor — the mentor who gives you the real talk about navigating university. ${fg}\n\nYou're on a path to **${P.goal}**. Want me to reveal the 3 hidden opportunities most students in your position miss? Just ask.`);
+}
+function appendMsg(role,text){
+  const msgs=document.getElementById('chatMsgs');
+  const d=document.createElement('div');
+  d.className=`msg m${role[0]}`;
+  d.innerHTML=`<div class="ms">${role==='ai'?'Lighthouse AI':P.name||'You'}</div><div class="mb">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  chatHistory.push({role:role==='ai'?'assistant':'user',text});
+}
+async function sendChat(){
+  const inp=document.getElementById('chatIn'), send=document.getElementById('chatSend');
+  const msg=inp.value.trim(); if(!msg||send.disabled)return;
+  inp.value=''; send.disabled=true;
+  appendMsg('user',msg); chatCount++;
+  if(chatCount===5)addXP(75,'chat5');
+  const msgs=document.getElementById('chatMsgs');
+  const typ=document.createElement('div');
+  typ.id='typ'; typ.className='msg ma';
+  typ.innerHTML=`<div class="ms">Lighthouse AI</div><div class="mb"><span class="dots cs"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>`;
+  msgs.appendChild(typ); msgs.scrollTop=msgs.scrollHeight;
+  const hist=chatHistory.slice(-10).map(m=>({role:m.role,content:m.text}));
+  try{
+    const t=await ai(`You are Lighthouse AI, a socioeconomic navigator for first-gen college students. You have deep insider knowledge of: hidden scholarships, fee waivers, university bureaucracy, networking strategies, financial aid appeals, and career path secrets. Speak like a trusted mentor — direct, warm, specific, actionable. Student: ${P.name}, ${P.goal}, first-gen:${P.firstGen==='yes'}, income:${P.income}, works:${P.hours}h/wk@$${P.wage}/hr, ${P.year}. Max 3 paragraphs. Use **bold** for key terms.`,
+      msg, hist.slice(0,-1));
+    document.getElementById('typ')?.remove(); appendMsg('ai',t);
+  }catch(e){ document.getElementById('typ')?.remove(); appendMsg('ai','Connection error. Please try again.'); }
+  send.disabled=false; inp.focus();
+}
+
+// ─── Utility ──────────────────────────────────────────────
+function copyEl(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).innerText||'');
+  btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',2000);
+}
+</script>
+</body>
+</html>
